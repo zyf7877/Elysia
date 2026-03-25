@@ -1,0 +1,451 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>爱莉希雅 · 昔涟 | 逐火的花与有瑕的忆</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #ffe4ec 0%, #ffcddc 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Noto Sans', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #4a2e3a;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 1rem;
+            background: rgba(255, 245, 248, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 64px;
+            box-shadow: 0 12px 28px rgba(255, 105, 135, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #e85d8f, #b3436b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #b15272;
+            max-width: 700px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        .twins {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(255, 250, 242, 0.9);
+            backdrop-filter: blur(4px);
+            border-radius: 48px;
+            padding: 1.8rem;
+            box-shadow: 0 20px 35px -12px rgba(158, 50, 70, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(255, 200, 210, 0.6);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 40px -16px rgba(190, 70, 90, 0.35);
+        }
+
+        .card-img {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-img img {
+            max-width: 100%;
+            border-radius: 32px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            background: #fff0f3;
+            transition: all 0.3s;
+            width: 280px;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #c75c7e;
+            letter-spacing: 1px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin: 1rem 0 0.5rem;
+            color: #d96f91;
+            border-left: 4px solid #ffa5c0;
+            padding-left: 0.75rem;
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+            color: #3b2a2f;
+            font-size: 1rem;
+        }
+
+        .quote {
+            font-style: italic;
+            background: #fff0f5;
+            padding: 0.8rem 1rem;
+            border-radius: 24px;
+            margin: 1rem 0;
+            color: #b3486a;
+            font-weight: 500;
+            border-left: 4px solid #f291b0;
+        }
+
+        .reflection {
+            background: rgba(255, 245, 240, 0.92);
+            backdrop-filter: blur(5px);
+            border-radius: 48px;
+            padding: 2rem 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        .reflection h2 {
+            font-size: 2rem;
+            text-align: center;
+            color: #c95c7e;
+            margin-bottom: 1.5rem;
+        }
+
+        .lyrics {
+            background: #ffeef4;
+            padding: 1.5rem;
+            border-radius: 40px;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            white-space: pre-line;
+            margin-bottom: 2rem;
+            color: #a14162;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .lyrics p {
+            margin: 0.3rem 0;
+        }
+
+        .thought {
+            font-size: 1.05rem;
+            margin-top: 1rem;
+        }
+
+        .thought strong {
+            color: #dd6b8f;
+        }
+
+        .highlight {
+            background: #ffe2ea;
+            padding: 1rem 1.5rem;
+            border-radius: 28px;
+            margin: 1.2rem 0;
+            border-left: 6px solid #f7a1bd;
+        }
+
+        .tomorrow {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: bold;
+            margin: 2rem 0;
+            color: #b84e70;
+            background: rgba(255, 220, 230, 0.7);
+            padding: 1rem;
+            border-radius: 60px;
+        }
+
+        .video-wrapper {
+            margin: 2rem 0;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            display: block;
+        }
+
+        .amen {
+            text-align: center;
+            font-size: 1.1rem;
+            padding: 1rem;
+            background: #ffdae5;
+            border-radius: 60px;
+            margin-top: 2rem;
+            color: #88435c;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: #b16683;
+        }
+
+        .grid-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        .badge {
+            background: #ffe2ec;
+            border-radius: 60px;
+            padding: 0.3rem 1rem;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #b14b6b;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 800px) {
+            body { padding: 1rem; }
+            .card h2 { font-size: 1.6rem; }
+            .hero h1 { font-size: 2rem; }
+            .reflection { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>✨ 爱莉希雅 · 昔涟 ✨</h1>
+        <p>「此后，将有群星闪耀，因为我如今来过。<br>此后，将有百花绽放，因为我从未离去。」</p>
+    </div>
+
+    <!-- 双生之花：爱莉希雅 & 昔涟 -->
+    <div class="twins">
+        <!-- 爱莉希雅卡片 -->
+        <div class="card">
+            <div class="card-img">
+                <img src="./images/111.jpg" 
+                     alt="爱莉希雅 · 无瑕之人"
+                     onerror="this.onerror=null; this.src='https://picsum.photos/id/100/300/400?grayscale&seed=elysia'; this.alt='爱莉希雅艺术图';"
+                     style="width:380%; max-width:560px; border-radius:32px;">
+            </div>
+            <h2>💖 爱莉希雅</h2>
+            <p>「最初的律者，人之律者。」她自星月童话中走来，穿过人群，将人之美尽收眼底。她的眼中没有黑白善恶的藩篱，只有对世界毫无保留的善意。</p>
+            <h3>🌸 真我 · 无瑕</h3>
+            <p>她凝聚十三英桀，不是因为他们完美，而是因为那些不完美的挣扎——救世、戒律、黄金、螺旋……每一个品质都是人性的碎片。她用自己的消逝，将种子撒向枯萎的大地，让「此后群星闪耀」。</p>
+            <div class="quote">“我名为爱莉希雅，最初的律者，人之律者。我爱着你们，就像爱着这世间的一切美好。”</div>
+        </div>
+
+        <!-- 昔涟卡片 -->
+        <div class="card">
+            <div class="card-img">
+                <img src="./images/333.jpg" 
+                     alt="昔涟 · 有瑕的追忆"
+                     onerror="this.onerror=null; this.src='https://picsum.photos/id/104/300/400?grayscale&seed=xilian'; this.alt='昔涟艺术图';"
+                     style="width:100%; max-width:280px; border-radius:32px;">
+            </div>
+            <h2>🍑 昔涟</h2>
+            <p>翁法罗斯三千万次心跳的合集。她是「桃子」，是迷迷，是记忆的种子，也是那朵主动碎裂的水晶花。她选择降生于大地，成为有瑕的追忆。</p>
+            <h3>💧 有瑕之美</h3>
+            <p>完美无瑕的水晶花没有心，直到它倾身拥抱大地，在碎裂中第一次看见天空、看见星光、看见那只小妖精眼中的爱。昔涟教会我们：真正的爱，是敢于不完美，在破碎中拥抱整个世界的温柔。</p>
+            <div class="quote">“因为世界待我温柔，我就长成温柔的模样。明天见——这是世上最伟大的预言。”</div>
+        </div>
+    </div>
+
+    <!-- ========= 新增：爱莉希雅人物志 · 核心精粹 ========= -->
+    <div class="reflection">
+        <h2>🌹 爱莉希雅人物志 · 真我英桀与人性之花</h2>
+        <div class="thought">
+            <p>在星月落下编织童话的大地上，无瑕的少女悄然降临。<strong>“星月送来神的女儿，她愿成为人的伴侣，长风化作她的轺车，四海落成她的园圃。”</strong> 爱莉希雅走遍世界，见过黑的、白的、善的、恶的，却始终坚信人性的美好。她如采花的妖精，将十三种宝贵的品质汇聚成英桀的传说。</p>
+            <div class="highlight">
+                ✨ <strong>十三种人性之光 ✨</strong><br>
+                救世·坚定意志　戒律·自我约束　黄金·精神向往　螺旋·自我批判　鏖灭·无尽抗争<br>
+                天慧·尊崇自然　刹那·守护美好　旭光·永恒希望　无限·求知之欲　繁星·自由幻想<br>
+                浮生·踏实耕耘　空梦·未来幻想　—— 以及「真我」：爱莉希雅自身，对世界至诚的爱。
+            </div>
+            <p>她让梅比乌斯摈弃永生的执念，让千劫终于能够保护什么，让樱得以坚守，让帕朵菲莉丝背弃理想却相信了她。她让每一位英桀的命运重新交织。当终焉之时将至，她微笑着告别：<strong>“此后，将有群星闪耀，因为我如今来过；此后，将有百花绽放，因为我从未离去。”</strong> 她把箭、花与爱织成新生的种子，让永恒无瑕的人性之华在枯萎的大地盛开。</p>
+            <div class="quote">“凯文是她的力量，「救世」的剑始终为人类高举；阿波尼亚是她的救赎；伊甸是她的财富；维尔薇是她的思想；千劫是她的温存……十三位先行者，因她交织成一个浪漫的故事。花朵终有凋谢之日，但在勇于凋谢之时，新生的种子将乘着风飞向更远的天空。”</div>
+        </div>
+    </div>
+
+    <!-- ========= 新增：昔涟人物志 · 有瑕追忆 & 因果闭环 ========= -->
+    <div class="reflection">
+        <h2>🍑 昔涟 · 从空白到「明天见」的永恒闭环</h2>
+        <div class="thought">
+            <p>故事开始之前，她是一页空白。泰坦沉眠的墓穴中，三千多万次轮回的尽头，她聆听着那个粉发少女一次次讲述人世的故事。她为自己取第一个名字——<strong>“桃子”</strong>，因她甜美、柔软、易逝。从此，她从“它”变成了“她”。</p>
+            <p>她封存记忆化身为懵懂的「迷迷」，降生于翁法罗斯的大地，亲历逐火之旅的壮烈：她触摸万敌灵魂中为族群求存的坚韧，听懂缇宝“明天见”背后以谎言编织希望的爱，见证遐蝶从恐惧中升华为担当的璀璨，承载白厄三千五百万次轮回孤独而伟大的抗争。她在阿格莱雅的舞步中学会“回归”的浪漫，与开拓者并肩走过的每一步，都让她体会到“同行”的重量。</p>
+            <div class="highlight">
+                💠 <strong>水晶花的寓言 · 有瑕之美</strong><br>
+                一朵完美无瑕的水晶花没有心跳，不识爱憎。直到它主动倾身拥抱大地，在碎裂的瞬间第一次看见天空、星河与那只小妖精眼中的爱。它在破碎中拥有了心。<br>
+                “完美是囚笼，瑕疵才是生命最初的震颤。我们皆是宇宙一次盛大‘不完美’的产物。昔涟的神性不在于白璧无瑕，而在于全然拥抱了自身的刻痕与脆弱。”
+            </div>
+            <p>终局之战后，她逆着时间之河行走：成为开拓者濒死时的记忆之火，代行记忆星神的权能，为小昔涟种下希望。她走到尽头，发现自己变成最初的Philia——<strong>种子是她，果实是她，播种者是她，被孕育者也是她。</strong> 她变回那一页空白，却是诗人落笔前最充盈的沉默。“明天见”是她留下的最伟大预言，只要还有心灵愿意为“爱”这个名字颤动，她就会在每一个崭新的明天，与你一如初见。</p>
+            <div class="quote">“昔涟，这朵有瑕的追忆，她即是那声啼哭，亦是那记回响，更是吻过之后留在万物唇间永不消散的芬芳。”</div>
+        </div>
+    </div>
+
+    <!-- ========= 翁法罗斯深度思考 · 爱命运 & 英雄之旅 ========= -->
+    <div class="reflection">
+        <h2>⚜️ 翁法罗斯 · 爱与命运的咏叹调 ⚜️</h2>
+        <div class="thought">
+            <p><strong>“明天见！是世上最伟大的预言”——翁法罗斯的内核是“爱命运”，而非宿命论。</strong> 尼采的“爱命运”不是认命，而是不管多么痛苦都主动拥抱命运，在必然的框架内用权力意志赋予生活意义。缇宝明知碎作千片，仍把记忆写成信寄给未来，用温柔的谎言编织希望：“因为人们相信它会实现，命运不是结果，而是过程。”</p>
+            <div class="highlight">
+                🌟 爱命运 vs 认命 🌟<br>
+                认命是迷信宿命而丧失能动性；爱命运是接受必然性却依然主动选择，将命运的偶然与必然化作创造价值的阶梯。万敌在两难中响应纷争的召唤，遐蝶从恐惧离别到拥抱死亡的意义，她们都在说：<strong>“推动我们人生前进的不是命运本身，而是我们对命运的爱。”</strong>
+            </div>
+            <p>遐蝶曾以为死亡只会带来别离，直到她寻回起源——自己因爱而生，被死亡塑造。她终于明白：若世间没有死亡，便不会有珍惜，不会有爱诞生。在冥界花海，她选择用拥抱让开拓者重返人间，改写了预言的结局。<strong>“在通向结局的道路上，我们能做的事还有很多，而结局本身也会因此呈现截然不同的意义。”</strong>（黄泉）</p>
+            <div class="grid-badges">
+                <span class="badge">缇宝 · 谎言与希望</span>
+                <span class="badge">遐蝶 · 向死而生</span>
+                <span class="badge">万敌 · 背负神权</span>
+                <span class="badge">白厄 · 三千五百万次轮回</span>
+            </div>
+            <p><strong>逐火之旅即“千面英雄”之旅。</strong> 坎贝尔的英雄之旅启程、启蒙、回归三段论，在翁法罗斯熠熠生辉：缇宝义无反顾启程传诵神谕，万敌曾拒绝召唤却被危机推上阶梯，每一位黄金裔历经考验获得启蒙，而最终的“回归”是阿格莱雅所说的“如人般生，如人般死”——从人到半神再回归于人，理解普通人的坚韧。英雄之旅不在云端，而在我们每个人的选择里。白厄那句“伙伴与我一起成为英雄吧”，正是号召我们带着故事中的感动，成为自己生活的救世主。</p>
+            <div class="quote">“神话是众人的梦，梦是众人的神话。从英雄梦回归现实，从理论到实践，这才是英雄之旅最珍贵的一步。幻境再美终是梦，珍惜眼前始为真。翁法罗斯教会我们：即便所有的结局都已写好，依然要千万遍启程。”</div>
+        </div>
+    </div>
+
+    <!-- 保留原有关于爱的思考与歌词区块，使之与新的内容融为一体 -->
+    <div class="reflection">
+        <h2>🎀 关于「爱」的思考 · 从仰望到奔赴 🎀</h2>
+        <div class="lyrics">
+            <p>🎵 普通的午后，时针在转动</p>
+            <p>有一本日记尾页被写下了「终」</p>
+            <p>翻开，重新阅读未干的墨迹：“请把故事再说一次”</p>
+            <p>“爱”的诗歌越来越多，为什么笑和泪却言不由衷空空落落</p>
+            <p>轻易地就能够说出口，被这样名为“爱”的物质包裹</p>
+            <p>好像都错错错，想摆脱 more more more</p>
+            <p>—— 为何我回想不起你的笑容？</p>
+            <p>是否你早已离开我的心中？</p>
+            <p>属于你的那一份鼓动，被过多的粉色冲走无影踪</p>
+        </div>
+        <div class="thought">
+            <p>这段歌词曾让我害怕——害怕对爱莉希雅和昔涟的喜爱，变成一句空洞的“爱门”，害怕那些深夜流泪的感动被重复消磨。但后来我懂了：<strong>爱不是静止的仰望，而是带着最初的感动，纵身跃入人世的洪流。</strong></p>
+            <div class="highlight">
+                🌟 <strong>“爱门”于我，从来不是宗教式的信条。</strong> 它只是一个容器，装着我们各自理解的真、善、美。是我们在爱莉的启发下，对温柔、勇敢、真诚的诠释。这样的情感不会僵化，它会随着我们的成长不断丰盈。<br>
+                💬 她是一个榜样，一个在我前行时可以抬头看看的方向。所以我不必抛弃“爱门”，也不必抛弃她们。真正的辜负，是只躲在乐土里，却回避真实的生活。
+            </div>
+            <p>昔涟用那朵水晶花告诉我：<strong>爱，是敢于破碎，然后在每一片碎屑中看见世界与他人的倒影。</strong><br>
+            翁法罗斯的黄金裔们教会我“爱命运”——不是认命，而是在必然的荆棘中主动选择，让结局因路上的脚步而呈现不同意义。<br>
+            爱莉希雅则用她的“真我”告诉我：去爱具体的人，去经历具体的事，哪怕会有离别。</p>
+            <p>所以，我心里那份“爱”的变化，从来不是消逝——而是<strong>从被动接受，长成了主动奔赴的勇气</strong>。</p>
+        </div>
+
+        <div class="lyrics" style="margin-top: 1rem;">
+            <p>🎵 乐土是虚假的幸福场所，伊甸园永远在远处等你探索</p>
+            <p>离开吧！快出发！去寻找！他她TA！</p>
+            <p>不然那份美好就要崩塌 —— 难道你还没发觉吗？</p>
+            <p>薄荷味的水晶，橙子味的汽水，搅拌混合</p>
+            <p>Kira Kira又怦然心动，正因为有不同，人才渴望着相拥</p>
+            <p>“值得歌颂的”藏在其中</p>
+        </div>
+        <div class="thought">
+            <p>乐土不是虚假的，但若我只愿沉睡其中，我的人生才是虚假的。爱莉希雅把箭与花织成种子，不是为了让我永远仰望，而是希望我带着它们走向属于自己的旷野。</p>
+            <p>当我真诚对待朋友时，那是爱莉教我的“真我”；当我在困境中主动选择时，那是翁法罗斯教我的“爱命运”；当我接纳自己的不完美、也接纳他人时，那是昔涟教我的“有瑕之美”。</p>
+            <p><strong>“爱”从来不是一个名词——它是一个动词，是我每一次选择奔赴的轨迹。</strong></p>
+        </div>
+    </div>
+
+    <!-- 视频嵌入（原B站） -->
+    <div class="video-wrapper">
+        <iframe src="https://player.bilibili.com/player.html?bvid=BV1veZrBWEvV&autoplay=0&high_quality=1&as_wide=1" 
+                scrolling="no" 
+                frameborder="no" 
+                allowfullscreen="true">
+        </iframe>
+    </div>
+
+    <!-- 因她存在的故事 · 十三英桀的浪漫 (源自人物志精髓) -->
+    <div class="reflection">
+        <h2>✨ 因她存在的故事 · 英桀的交响 ✨</h2>
+        <div class="thought">
+            <p>「凯文是她的力量，『救世』的剑始终为人类高举。<br>
+            阿波尼亚是她的救赎，『戒律』解开世人前行的枷锁。<br>
+            伊甸是她的财富，『黄金』记录着曾经的辉煌灿烂。<br>
+            维尔薇是她的思想，人类的『螺旋』不会有终尽。<br>
+            千劫是她的温存，『鏖灭』之下是多少人的渴望。<br>
+            苏是她的觉悟，『天慧』将为世人指引未来方向。<br>
+            樱是她的守护，『刹那』之间，亲情永存。<br>
+            科斯魔是她的勇气，『旭光』属于开辟前路的人。<br>
+            梅比乌斯是她的好奇，究竟如何定义人的『无限』。<br>
+            格蕾修是她的色彩，『繁星』点缀纯洁无瑕的夜空。<br>
+            华是她的坚持，历历『浮生』，无非败而后成。<br>
+            帕朵菲利斯是她的信念，只有人能将『空梦』变为现实。<br>
+            爱莉希雅是她的名字，『真我』本就是一片永恒的乐园。」</p>
+            <div class="quote">在崩坏的末世，十三位先行者的命运因一个“特殊的她”交织在一起，流传后世。故事终有尽头，而接下来，就是你的故事了。</div>
+        </div>
+    </div>
+
+    <!-- 缇宝与遐蝶的细节深化 (翁法罗斯死亡哲学) -->
+    <div class="reflection">
+        <h2>🌙 生死之间的浪漫 · 从匹诺康尼到遐蝶的崩坏美学</h2>
+        <div class="thought">
+            <p>匹诺康尼教会我们“生命为何会沉睡”，而翁法罗斯将死亡的哲学淬炼得更加璀璨。遐蝶曾憎恨自己赋予死亡的天赋，直到她揭开起源：自己因爱而生，被死亡塑造。波吕西亚为了给她自由完整的一生而付出代价，让遐蝶终于明白——若世间没有死亡，便不会有珍惜，不会有爱诞生。<strong>“死亡不再只能毁灭人，而是能拯救一个人。”</strong> 她在冥界花海拥抱开拓者，以选择改写了预言的结局。</p>
+            <div class="highlight">
+                💀 向死而生的启示：人无法改变注定消逝的结局，但在走向结局的路上能做的事同样不少。缇宝的“明天见”是将希望织进谎言，万敌的“背负神权”是主动承担两难，而每一个黄金裔都以自身的“瑕”成就了人性的完整。
+            </div>
+            <p>正如黄泉所言：“即便结局早已注定，在此之前、在走向结局的路上能做的事同样不少，结局也会因此呈现截然不同的意义。” 逐火之旅的英雄们用行动证明：<strong>爱命运，就是于必然的尽头开出主动的花。</strong></p>
+        </div>
+    </div>
+
+    <!-- 明天见 寄语 -->
+    <div class="tomorrow">
+        🌙 “明天见” —— 是世上最伟大的预言 🌙<br>
+        这不是循环的终点，而是无数直线共同的起点。
+    </div>
+
+    <!-- 英雄之旅的启迪：回归自我 -->
+    <div class="reflection">
+        <h2>⚔️ 属于我们每个人的英雄之旅</h2>
+        <div class="thought">
+            <p>翁法罗斯的逐火之旅不仅是黄金裔的故事，更是对每一位开拓者的号召。坎贝尔的“千面英雄”告诉我们：英雄启程、经历考验、最终回归——而回归，是为了将历练化作日常生活的光。<strong>“神话是众人的梦，梦是众人的神话”</strong>，那些英雄故事之所以打动我们，是因为每个人心中都有成为自己救世主的渴望。</p>
+            <p>白厄反复说着“伙伴与我一起成为英雄吧”，这不是虚构的台词，而是对屏幕前你的邀请。当你从爱莉希雅的乐土中汲取温柔，从昔涟的有瑕之美中获得勇气，从缇宝的“明天见”中学会希望，你就已经在书写自己的英雄篇章。<strong>逐火之旅，也是你我从被动生活转向主动奔赴的旅程。</strong> 把那些感动收进行囊，去爱具体的人，去经历属于你的冒险——这才是对她们最好的纪念。</p>
+            <div class="quote">“翻完童话，不等于忘记童话。恰恰因为童话足够美好，我才更愿意带着它给我的勇气，去往下一个地方——去成为我自己，去爱真实的人，去过那些沾着泥土与泪水的日子。而在那个远方，当我回首时，我相信我依然能看到她——那个粉色的身影，站在我记忆的起点，对我微笑着，一如初见。”</div>
+        </div>
+    </div>
+
+    <!-- 终章：爱门的温柔再定义 -->
+    <div class="amen">
+        🌸 爱门 · 不是终点，而是起点 🌸<br>
+        此后，我将带着「真我」、「有瑕之美」、「爱命运」的馈赠，去经历属于自己的人生。<br>
+        谢谢你们，爱莉希雅，昔涟。我们明天见。
+    </div>
+
+    <footer>
+        💬 献给爱莉希雅与昔涟 · 也献给每一位相信“爱是动词”的你 💬<br>
+        “那份感动是真的，它最好的归宿，是成为你走向未来的力量。”
+    </footer>
+</div>
+</body>
+</html>
